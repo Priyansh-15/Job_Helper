@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.cache/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.tfstate*
+.terraform/
+# Local profiles, job alerts and private evaluation inputs
+private/
+uploads/
+*.eml
+*.sqlite*
+*.pdf
+*.docx

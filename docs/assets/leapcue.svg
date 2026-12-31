@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="326" viewBox="0 0 1200 326" role="img" aria-labelledby="title desc">
+  <title id="title">LeapCue — Your cue to make the next move.</title>
+  <desc id="desc">Three sightings of role 417 join into one. Role 418 follows its own path even though its title matches.</desc>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#0a1a34"/><stop offset="1" stop-color="#102d44"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#a2ccdd" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="326" rx="20" fill="url(#back)"/>
+  <rect x="584" y="0" width="616" height="326" rx="20" fill="url(#dots)"/>
+  <path fill="#7ef5cc" d="M55 149 99 105H68V87h63v63h-18v-32l-45 45z"/>
+  <path fill="#4e8bff" d="M55 122v-17h17z"/>
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="150" y="154" font-size="91" letter-spacing="-4" font-weight="700" fill="#fff">LeapCue</text>
+    <text x="57" y="218" font-size="30" letter-spacing="-.6" fill="#d6e2f8">Your cue to make the next move.</text>
+  </g>
+  <g stroke-linecap="round" fill="none" stroke-width="3.5">
+    <path d="M696 67H765C850 67 825 131 916 131H1004M696 187H765C850 187 825 131 916 131M696 131H932" stroke="#73ebc7"/>
+    <path d="M696 251H783C848 251 838 220 917 220H1004" stroke="#81aeff"/>
+    <circle cx="912" cy="131" r="15" stroke="#73ebc7" opacity=".42"/>
+    <circle cx="912" cy="131" r="7" fill="#73ebc7" stroke="#102d44"/>
+  </g>
+  <g fill="#11293f" stroke-width="3">
+    <g stroke="#73ebc7">
+      <circle cx="692" cy="67" r="9"/><circle cx="692" cy="131" r="9"/><circle cx="692" cy="187" r="9"/>
+    </g>
+    <circle cx="692" cy="251" r="9" stroke="#81aeff"/>
+  </g>
+  <g font-family="DejaVu Sans Mono,monospace" font-weight="bold" font-size="21">
+    <g fill="#abe7dd">
+      <text x="620" y="74">417</text><text x="620" y="138">417</text><text x="620" y="194">417</text>
+    </g>
+    <text x="620" y="258" fill="#bbd8ff">418</text>
+    <rect x="998" y="102" width="138" height="58" rx="14" fill="#73ebc7"/>
+    <rect x="998" y="191" width="138" height="58" rx="14" fill="#93bcff"/>
+    <g font-size="26" fill="#10243f">
+      <text x="1036" y="140">#417</text><text x="1036" y="229">#418</text>
+    </g>
+  </g>
+</svg>

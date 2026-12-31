@@ -1,88 +1,93 @@
-The Project aims to help those guys looking for jobs opening on multiple company job portal. This Project will provide you the current job opening available on the job portals currently and using previous records gives your success prediction percentage of you landing on that job with your skill level entered.
+![LeapCue — Your cue to make the next move. Three listings for role 417 resolve to one opening while role 418 stays separate.](docs/assets/leapcue.svg)
 
-## All Reference links for each company
+# LeapCue
 
-Linkedin Learning:-
-* https://www.linkedin.com/learning-login/share?forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fpython-automation-and-testing%3Ftrk%3Dshare_ent_url%26shareId%3DQSCe78P7RDK3%252Be%252F2ppdZ4Q%253D%253D
+**Private-by-default job discovery for engineers.** Find openings worth a closer look, see which parts of your experience support a match, and understand what could hold you back.
 
-* https://www.linkedin.com/learning-login/share?forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Fusing-python-for-automation%3Ftrk%3Dshare_ent_url%26shareId%3DhxNItcOfQveO6SQ0nzyzkQ%253D%253D
+[Run the demo](#run-the-demo) · [Architecture](docs/architecture.md) · [Matching rules](docs/policy.md) · [API contract](packages/contracts/openapi.json) · [Roadmap](ROADMAP.md)
 
-OTHER SOURCES:-
-* lxml.html - https://lxml.de/lxmlhtml.html
-* beautiful soup documentation - https://beautiful-soup-4.readthedocs.io/en/latest/#:~:text=Beautiful%20Soup%20is%20a%20Python,hours%20or%20days%20of%20work.
-* https://www.geeksforgeeks.org/implementing-web-scraping-python-beautiful-soup/
-* https://www.tutorialspoint.com/articles/category/selenium
+**Status** — The TypeScript decision engine, synthetic replay and API contract checks run locally. Live job feeds, the installable web app and account sync are on the [roadmap](ROADMAP.md).
 
+## Four listings. Two openings. One application.
 
-## Google
-Target website:-https://careers.google.com/jobs/results/?category=DATA_CENTER_OPERATIONS&category=DEVELOPER_RELATIONS&category=HARDWARE_ENGINEERING&category=INFORMATION_TECHNOLOGY&category=MANUFACTURING_SUPPLY_CHAIN&category=NETWORK_ENGINEERING&category=PRODUCT_MANAGEMENT&category=PROGRAM_MANAGEMENT&category=SOFTWARE_ENGINEERING&category=TECHNICAL_INFRASTRUCTURE_ENGINEERING&category=TECHNICAL_SOLUTIONS&category=TECHNICAL_WRITING&category=USER_EXPERIENCE&employment_type=INTERN&jex=ENTRY_LEVEL
+A company posts **Developer Infrastructure Engineer** twice. Its Reliability team advertises the same opening on two job boards. Its Build Systems team uses the same title for a different role.
 
-DATA TO BE EXTRACTED:-
+| Opening | What LeapCue sees | After applying to 417 |
+| --- | --- | --- |
+| **417** · Reliability | One employer link and two board copies | All three copies leave the shortlist |
+| **418** · Build Systems | Same title, distinct requisition | Stays visible |
 
-<img src="https://user-images.githubusercontent.com/54525819/224471987-308db510-8752-46de-a39b-170cf72f5b65.png" width="800" height="200">
+The candidate has three years of experience. The Reliability team prefers five. LeapCue can still explain why the role is worth considering.
 
-DATA AFTER EXTRACTION:-
+> **Worth a stretch**
+>
+> Your Java work matches the language requirement. Your experience with retries and recovery is relevant to the team's reliability work. Five years is preferred. Compensation is undisclosed.
 
-<img src="https://user-images.githubusercontent.com/54525819/224472055-b1172639-1f08-425b-87ba-1a5c7ceae79e.png" width="800" height="200">
+## Run the demo
 
-## Cisco
-Target website:- https://jobs.cisco.com/jobs/SearchJobs/?21180=%5B165%5D&21180_format=6022&21181=%5B186%2C194%2C187%2C55816092%5D&21181_format=6023&listFilterMode=1
+Use **Node.js 24.12 or newer on the 24.x line**. The demo uses fictional records. It needs no install, account, database, network connection or AI key after cloning.
 
-DATA TO BE EXTRACTED:-
+```sh
+git clone https://github.com/Priyansh-15/LeapCue.git
+cd LeapCue
+npm run demo
+npm run check
+```
 
-<img src="https://user-images.githubusercontent.com/54525819/223161720-c2d368ca-1c2a-4fa6-8556-706ccee4f6a1.png" width="800" height="200">
+The replay starts with 417 and 418, confirms an application for 417 in memory and ends with 418. Inspect the [fixture](evaluation/replay.mjs), [grouping logic](apps/worker/reconcile.ts), [policy](packages/domain/policy.ts) and [tests](evaluation/replay.test.mjs). Nothing is submitted to an employer.
 
-DATA AFTER EXTRACTION:-
+## What makes a role worth showing?
 
-<img src="https://user-images.githubusercontent.com/54525819/223166472-6db779cb-c24f-4fba-b51a-06c83e284f9a.png" width="800" height="200">
+- **Evidence can outweigh the title.** Two confirmed core duties can qualify a role even when the title is unfamiliar and salary is missing.
+- **Unknown stays unknown.** A missing fact cannot establish a conflict with a firm preference. A shortfall in required experience adds a screening warning.
+- **Learning cannot shrink the shortlist.** Optional history reorders the chosen five. Turning it off restores the base order.
+- **The core ranking needs no paid model.** Models can assist with explanations and discovery. They have no vote in the base decision.
 
-## Amazon
-Target website:- https://www.amazon.jobs/en/job_categories/software-development?offset=0&result_limit=10&sort=relevant&job_type%5B%5D=Full-Time&distanceType=Mi&radius=24km&latitude=&longitude=&loc_group_id=&loc_query=&base_query=&city=&country=&region=&county=&query_options=&
+The [ranking policy](docs/policy.md) explains the initial weights, examples and limitations. The [evaluation plan](docs/validation.md) defines how to test them against a keyword baseline.
 
-DATA TO BE EXTRACTED:-
+## Product design
 
-<img src="https://user-images.githubusercontent.com/54525819/223167832-1d2d55c5-9ab1-457d-970b-e41b20c71789.png" width="800" height="200">
+| View | Question |
+| --- | --- |
+| **Today** | What changed since I last checked, and which roles deserve my time? |
+| **Discover** | What else is available? Why did a job I found elsewhere miss the shortlist? |
+| **My Jobs** | What have I saved or already applied to? |
 
-DATA AFTER EXTRACTION:-
+The first release targets engineering roles in India. It will prioritize employer application pages, show which sources were checked and distinguish an outage from a quiet day. Users can start with a local profile and choose what to sync, which GitHub repositories to include and whether to share anything with an AI provider.
 
-<img src="https://user-images.githubusercontent.com/54525819/223168443-62b5778d-3403-4274-a9db-ce0a9b5c4dc6.png" width="800" height="200">
+## Architecture
 
+One TypeScript library makes decisions on a device or in a worker. A device can use the full private profile. A background subscription sees only the fields approved for that purpose.
 
-## All Reference links for UI
-Online Sources:-
-* Reactjs - https://reactjs.org/docs/getting-started.html
-* Reactjs form - https://reactjs.org/docs/forms.html
-* media query - https://www.w3schools.com/css/css_rwd_mediaqueries.asp
+```mermaid
+flowchart TD
+    Sources["Approved employer feeds"] --> Worker["Ingestion worker"]
+    Worker --> Catalog["PostgreSQL catalog"]
+    Catalog --> API["Catalog API"]
+    API --> Local["Browser matching"]
+    Profile["Private profile"] --> Local
+    Local --> Today["Today and Discover"]
+    Catalog --> Alerts["Background matching"]
+    Filters["Opt-in filters"] --> Alerts
+    Alerts --> Digest["Digest or priority alert"]
+```
 
-### Components
-#### Navbar
-<img src="https://user-images.githubusercontent.com/54525819/225198140-f551de3d-5c60-4226-99bb-600212b005c3.png" width="800" height="200">
+This is the target architecture. The current replay exercises the domain rules with in-memory data.
 
-### Pages
+| Directory | Responsibility |
+| --- | --- |
+| [apps/web](apps/web/) | Evidence and warning text for a decision card |
+| [apps/api](apps/api/) | API boundary and executable contract checks |
+| [apps/worker](apps/worker/) | Reconciliation of synthetic observations |
+| [packages/domain](packages/domain/) | Eligibility, ranking, action state, delivery and spend guards |
+| [packages/connectors](packages/connectors/) | Normalized observation type and validation |
+| [packages/contracts](packages/contracts/) | OpenAPI 3.1 specification |
+| [packages/db](packages/db/) | Transaction boundaries and planned concurrency tests |
+| [evaluation](evaluation/) | Reproducible replay and expected outcomes |
+| [infra](infra/) | Environment plan, release order and operating signals |
 
-* homepage
-<img src="https://user-images.githubusercontent.com/54525819/224476197-7fc6dbc9-de2a-4ddd-b262-d0ff3bf7582b.png" width="800" height="200">
+## Engineering notes
 
-<img src="https://user-images.githubusercontent.com/54525819/224476287-5babae9b-6894-4a3e-8560-10a67478321d.png" width="800" height="200">
+[Requirements](docs/requirements.md) · [System design](docs/architecture.md) · [Technology decisions](docs/stack.md) · [Validation](docs/validation.md) · [Technical references](docs/references.md) · [Build order](ROADMAP.md)
 
-<img src="https://user-images.githubusercontent.com/54525819/224476327-854c8ffa-3299-43e9-b1dc-3a1f08373299.png" width="800" height="200">
-
-<img src="https://user-images.githubusercontent.com/54525819/224476363-6b54f3bf-fa1d-435f-832b-16d1d4ca00d1.png" width="800" height="200">
-
-<img src="https://user-images.githubusercontent.com/54525819/225198358-68565ba6-04b5-413e-bb73-d3c448aa7212.png" width="800" height="200">
-
-
-* Choice page
-<img src="https://user-images.githubusercontent.com/54525819/225198484-49ef2301-ab15-46de-be52-91cd4691a010.png" width="800" height="200">
-
-* Loading
-<img src="https://user-images.githubusercontent.com/54525819/225198655-fc0cd6c6-7e55-4714-bd2a-437999aa4399.png" width="800" height="200">
-
-* Openings_view
-<img src="https://user-images.githubusercontent.com/54525819/225199006-28058247-7f8e-4943-b4b9-58b11f2a5210.png" width="800" height="200">
-
-
-
-
-
-
+**Next milestone** — Connect one authorized employer feed to a local profile, explain a stretch role and preserve a confirmed application across restarts.

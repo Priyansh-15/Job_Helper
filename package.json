@@ -1,0 +1,13 @@
+{
+  "name": "leapcue",
+  "version": "0.1.0-dev",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.12.0 <25" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "demo": "node evaluation/replay.mjs",
+    "test": "node --test",
+    "check": "node scripts/check.mjs && node --test"
+  }
+}

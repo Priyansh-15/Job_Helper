@@ -1,0 +1,5 @@
+{
+  "name": "@leapcue/worker",
+  "private": true,
+  "type": "module"
+}
