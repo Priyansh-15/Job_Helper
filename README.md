@@ -2,9 +2,13 @@
 
 # LeapCue
 
+[![LeapCue checks](https://github.com/Priyansh-15/LeapCue/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/Priyansh-15/LeapCue/actions/workflows/check.yml)
+
+[Start here](START_HERE.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
 **Private-by-default job discovery for engineers.** Find openings worth a closer look, see which parts of your experience support a match, and understand what could hold you back.
 
-[Run the demo](#run-the-demo) · [Architecture](docs/architecture.md) · [Matching rules](docs/policy.md) · [API contract](packages/contracts/openapi.json) · [Roadmap](ROADMAP.md)
+[Run the demo](#run-the-demo) · [Matching rules](docs/policy.md) · [API contract](packages/contracts/openapi.json)
 
 **Status** — The TypeScript decision engine, synthetic replay and API contract checks run locally. Live job feeds, the installable web app and account sync are on the [roadmap](ROADMAP.md).
 
@@ -90,4 +94,4 @@ This is the target architecture. The current replay exercises the domain rules w
 
 [Requirements](docs/requirements.md) · [System design](docs/architecture.md) · [Technology decisions](docs/stack.md) · [Validation](docs/validation.md) · [Technical references](docs/references.md) · [Build order](ROADMAP.md)
 
-**Next milestone** — Connect one authorized employer feed to a local profile, explain a stretch role and preserve a confirmed application across restarts.
+**Next milestone** — [Connect one authorized employer feed](START_HERE.md) to a local profile, explain a stretch role and preserve a confirmed application across restarts.

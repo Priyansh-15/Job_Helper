@@ -2,6 +2,8 @@
 
 **Current stage · Foundation**
 
+[First adapter task](START_HERE.md) · [System design](docs/architecture.md) · [Acceptance criteria](docs/requirements.md) · [Contribution guide](CONTRIBUTING.md)
+
 The first milestone is a private shortlist driven by one permitted employer feed. Each stage below has a demonstration that can fail. Dates will follow source-access and implementation decisions.
 
 ## 0 · Reproducible foundation

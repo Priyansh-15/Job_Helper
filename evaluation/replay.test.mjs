@@ -48,3 +48,18 @@ test('R11 / required experience and unproven skills are marked honestly', () => 
   assert.match(card.warning, /required/);
   assert.ok(card.needsCheck);
 });
+
+test('R09 / a reused requisition from another issuer stays independent in every arrival order', () => {
+  const [board, , official] = records;
+  const other = { ...official, namespace: 'second-system', url: 'https://other.example/jobs/417' };
+  for (const rows of [[board, official, other], [other, official, board], [official, other, board],
+    [other, board, official], [board, other, official], [official, board, other]]) {
+    const groups = reconcile(rows);
+    assert.equal(groups.length, 2);
+    const original = groups.find(g => g.officialUrl === official.url);
+    const separate = groups.find(g => g.officialUrl === other.url);
+    assert.equal(original.rows.length, 2);
+    assert.equal(separate.rows.length, 1);
+    assert.notEqual(original.identity, separate.identity);
+  }
+});
